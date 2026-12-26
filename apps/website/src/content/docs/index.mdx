@@ -1,0 +1,72 @@
+---
+title: jest-watch-repeat
+description: A Jest watch plugin that runs your tests several times in a row.
+template: splash
+hero:
+  tagline: Press r in Jest watch mode, type a number, and run your tests that many times in a row.
+  actions:
+    - text: Options and keys
+      link: /jest-watch-repeat/reference/
+      icon: right-arrow
+    - text: What a repeat runs
+      link: /jest-watch-repeat/behavior/
+      icon: document
+      variant: minimal
+---
+
+## What it does
+
+A flaky test passes on one run and fails on another. To see it fail, you run it again and again.
+This plugin adds an `r` key to `jest --watch` that does the running for you.
+
+## Install
+
+```sh
+npm install --save-dev jest-watch-repeat
+```
+
+Add it to `watchPlugins` in your Jest configuration, for example in `package.json`:
+
+```json
+{
+  "jest": {
+    "watchPlugins": ["jest-watch-repeat"]
+  }
+}
+```
+
+It needs Jest 28 or later and Node.js `^20.19.0 || ^22.13.0 || >=24`. The package ships ES modules only.
+
+## Use it
+
+1. Start Jest with `jest --watch`.
+2. Narrow the run to the tests you care about: press `p` for a file name pattern, or `t` for a test name pattern.
+3. Press `r`.
+4. Type how many times to run, 2 or more, and press `Enter`.
+5. Answer `Run only failed tests?` with `y` or `n`. `Enter` means `n`.
+
+```text
+Repeat Mode Usage
+     › Press Esc to exit repeat mode.
+     › Press Enter to repeat test run n times.
+ repeat › 3
+Run only failed tests?
+ (Y/N) › N
+```
+
+With `n`, the repeats stop at the first run that fails.
+
+:::caution
+Without a `p` or `t` filter, a repeat runs only the tests related to changed files, even if you started
+with `--watchAll` or pressed `a`. Read [what a repeat runs](/jest-watch-repeat/behavior/#which-tests-run).
+:::
+
+## Do you need it?
+
+Use it when you are already in watch mode and want several runs of the tests you are working on.
+
+It is the wrong tool when:
+
+- You want repeats in CI or in a script. It works only from the keyboard in watch mode.
+- You want to stop partway. No key cancels the remaining runs, short of quitting Jest with `Ctrl+C`.
+- You want a report across the runs. It gives none; you see Jest's usual output for each run.

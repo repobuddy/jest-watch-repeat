@@ -1,5 +1,13 @@
 # jest-watch-repeat
 
+## 4.0.3
+
+### Patch Changes
+
+- f978577: Update `ansi-escapes` to v7.
+- 2bcf9e8: Point the package `homepage` at the new website, https://repobuddy.github.io/jest-watch-repeat/.
+- abf5ac6: Include `CHANGELOG.md` in the published package.
+
 ## 4.0.2
 
 ### Patch Changes

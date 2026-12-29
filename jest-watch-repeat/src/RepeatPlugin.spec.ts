@@ -72,3 +72,30 @@ test(`with 'always-repeat', repeat will continue even if test fails`, async () =
 
 	t.strictEqual(count, 5)
 })
+
+test('input 1 runs once even when the next test run completes', async () => {
+	const subject = new RepeatPlugin({ config: {}, stdout: process.stdout })
+	let complete: (results: { success: boolean }) => void
+	subject.apply({ onTestRunComplete: (cb) => (complete = cb) })
+	subject.prompt.run = async () => ({ repeat: 1, enableFailMode: false })
+
+	let count = 0
+	await subject.run({}, () => count++)
+	t.strictEqual(count, 1)
+	complete!({ success: true })
+	t.strictEqual(count, 1)
+})
+
+test('preserves watchAll through all runs while enabling failed-only retries', async () => {
+	const subject = new RepeatPlugin({ config: {}, stdout: process.stdout })
+	let complete: (results: { success: boolean }) => void
+	subject.apply({ onTestRunComplete: (cb) => (complete = cb) })
+	subject.prompt.run = async () => ({ repeat: 3, enableFailMode: true })
+
+	const requests: object[] = []
+	await subject.run({ watchAll: true }, (options) => requests.push(options))
+	complete!({ success: false })
+	complete!({ success: false })
+	complete!({ success: true })
+	t.deepStrictEqual(requests, [{}, { onlyFailures: true }, { onlyFailures: true }])
+})

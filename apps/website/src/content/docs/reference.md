@@ -37,12 +37,13 @@ Jest adds the full stop, so leave it out of `prompt`. An option set to `null` or
 | --- | --- | --- |
 | Number | `0` to `9` | Adds a digit. |
 | Number | `Backspace` | Removes the last digit. |
-| Number | `Enter` | Goes to the next prompt. |
+| Number | `Enter` | Continues with a positive count. An empty or invalid count cancels. |
 | Number | `Esc` | Leaves repeat mode. |
 | Run only failed tests? | `y` or `Y` | Yes. |
 | Run only failed tests? | `n`, `N` or `Enter` | No. |
+| Run only failed tests? | `Esc` | Leaves repeat mode. |
 
-Other keys are ignored. That includes `Esc` at the second prompt: answer it first.
+Other keys are ignored.
 
 ## The plugin class
 
@@ -94,7 +95,7 @@ onKey(key: string): void
 `onKey` receives each key you type while the prompts are open.
 
 `run` resolves once both prompts are answered, after asking Jest for the first test run.
-It rejects when you press `Esc`. Each finished run then asks for the next one.
+It rejects when you press `Esc` or submit an invalid count. Each finished run then asks for the next one.
 
 ```ts
 import RepeatPlugin from 'jest-watch-repeat'
@@ -119,5 +120,5 @@ testRunComplete({ success: true })
 testRunComplete({ success: true })
 testRunComplete({ success: true })
 
-console.log(requests) // => [ { mode: 'watch' }, { mode: 'watch', onlyFailures: false }, { mode: 'watch', onlyFailures: false } ]
+console.log(requests) // => [ {}, { onlyFailures: false }, { onlyFailures: false } ]
 ```

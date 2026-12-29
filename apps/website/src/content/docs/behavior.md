@@ -7,29 +7,18 @@ This page was checked against Jest 30.2.
 
 ## How many times
 
-| You enter | Test runs |
-| --- | --- |
-| 2 or more | that many |
-| 1, 0 or nothing | none |
-
-To run once, press `Enter` from the usage screen instead.
-After 1, 0 or an empty number, the prompt text stays on screen although repeat mode has ended.
+Enter a positive whole number. A count of 1 runs the tests once. A blank, zero or a number
+outside the safe integer range closes the prompt without starting a test run.
 
 ## Which tests run
 
-A repeat puts Jest in `--watch` mode, and it stays there afterwards.
+A repeat keeps the current watch mode and any file or name filters.
 
 | Before you press `r` | Each repeat runs |
 | --- | --- |
 | A `p` file filter or a `t` name filter is set | the tests that match it |
-| No filter, some files changed | the tests related to changed files |
-| No filter, nothing changed | no tests: `No tests found related to files changed since last commit.` |
-
-This holds when you started with `--watchAll`, and after pressing `a`. To repeat every test, set a filter
-that matches them all: press `p`, type `.`, and press `Enter`.
-
-`--watch` needs git or Mercurial. In a `--watchAll` session outside a repository, a repeat makes Jest print
-`--watch is not supported without git/hg, please use --watchAll` and exit with code 1.
+| `--watchAll` or `a`, no filter | all tests, even outside a Git or Mercurial repository |
+| `--watch`, no filter | the tests related to changed files |
 
 ## When a run fails
 

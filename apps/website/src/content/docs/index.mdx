@@ -56,10 +56,8 @@ Run only failed tests?
 
 With `n`, the repeats stop at the first run that fails.
 
-:::caution
-Without a `p` or `t` filter, a repeat runs only the tests related to changed files, even if you started
-with `--watchAll` or pressed `a`. Read [what a repeat runs](/jest-watch-repeat/behavior/#which-tests-run).
-:::
+Repeats keep the current watch mode. Use `--watchAll` to repeat the entire suite.
+Read [what a repeat runs](/jest-watch-repeat/behavior/#which-tests-run).
 
 ## Do you need it?
 

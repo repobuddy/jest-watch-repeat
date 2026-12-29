@@ -6,7 +6,7 @@
 
 Loop tests n times.
 
-Requires `jest@23+`.
+Requires `jest@28+`.
 
 ## Usage
 
@@ -18,7 +18,7 @@ add it to the `watchPlugins` section of the Jest configuration:
   "jest": {
     "watchPlugins": [
       "jest-watch-repeat", // or
-      ["jest-watch-repeat", { "key": "r", "prompt": "repeat test runs." }],
+      ["jest-watch-repeat", { "key": "r", "prompt": "repeat test runs" }],
       // options:
       ["jest-watch-repeat", {
         // always repeat, even if some tests failed.
@@ -29,7 +29,8 @@ add it to the `watchPlugins` section of the Jest configuration:
 }
 ```
 
-In watch mode, press `r` to invoke a prompt and enter number of times you want the tests to be repeated:
+Press `r` in `--watch` or `--watchAll` and enter a positive run count. The plugin keeps the current watch mode and filters.
+Enter `1` for a single run. Press `Esc` at either prompt to cancel.
 
 ```sh
 Watch Usage

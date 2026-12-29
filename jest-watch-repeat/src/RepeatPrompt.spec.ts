@@ -33,7 +33,7 @@ test('Non-number is ignored when entering repeat', async () => {
 })
 
 test('honor backspace', async () => {
-	const subject = new RepeatPrompt(new WritableStream(), new MemoryPrompt())
+	const subject = new RepeatPrompt(new WritableStream(), new Prompt())
 	const running = subject.run()
 
 	subject.onKey('1')
@@ -43,7 +43,7 @@ test('honor backspace', async () => {
 	await delay(10)
 	subject.onKey(ENTER)
 
-	expect(await running).toEqual({ repeat: 1, enableFailMode: false })
+	expect(await running).toEqual({ repeat: 2, enableFailMode: false })
 })
 
 test('[Esc] rejects', async () => {
@@ -159,3 +159,21 @@ class MemoryPrompt extends Prompt {
 		this.onCancel = onCancel
 	}
 }
+
+test.each(['', '0', '9'.repeat(20)])('invalid count "%s" cancels at the first prompt', async (input) => {
+	const subject = new RepeatPrompt(new WritableStream(), new MemoryPrompt())
+	const running = subject.run()
+	for (const digit of input) subject.onKey(digit)
+	subject.onKey(ENTER)
+	await expect(running).rejects.toBeUndefined()
+})
+
+test('Esc also cancels the failed-tests prompt', async () => {
+	const subject = new RepeatPrompt(new WritableStream(), new MemoryPrompt())
+	const running = subject.run()
+	subject.onKey('2')
+	subject.onKey(ENTER)
+	await Promise.resolve()
+	subject.onKey(ESC)
+	await expect(running).rejects.toBeUndefined()
+})

@@ -27,7 +27,6 @@ export class RepeatPlugin {
 			} else if (this.repeatCount > 0) {
 				this.repeatCount--
 				this.updateConfigAndRun({
-					mode: 'watch',
 					onlyFailures: this.enableFailMode
 				})
 			}
@@ -48,7 +47,7 @@ export class RepeatPlugin {
 		return this.prompt.run().then(({ repeat, enableFailMode }) => {
 			this.repeatCount = repeat - 1
 			this.enableFailMode = enableFailMode
-			if (this.repeatCount > 0) updateConfigAndRun({ mode: 'watch' })
+			if (repeat > 0) updateConfigAndRun({})
 		})
 	}
 }

@@ -17,7 +17,9 @@ export class RepeatPrompt {
 				if (isDigit(key) || key === ESC || key === ENTER || key === BACKSPACE) this.prompt.put(key)
 				break
 			case 'failmode':
-				if (key === ENTER || key === 'n' || key === 'N') {
+				if (key === ESC) {
+					this.prompt.put(ESC)
+				} else if (key === ENTER || key === 'n' || key === 'N') {
 					this.prompt.put('N')
 					this.prompt.put(ENTER)
 				} else if (key === 'y' || key === 'Y') {
@@ -55,7 +57,11 @@ Repeat Mode Usage
 					this.pipe.write(ansiEscapes.cursorLeft)
 					printRepeatCaret(value, this.pipe)
 				},
-				(v) => a(Number.parseInt(v, 10)),
+				(v) => {
+					const count = Number(v)
+					if (Number.isSafeInteger(count) && count > 0) a(count)
+					else r()
+				},
 				r
 			)
 		})
